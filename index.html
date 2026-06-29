@@ -17,7 +17,7 @@
       </div>
       <hr />
       <div id="attempt-text" style="margin-bottom: 10px">
-        Attempt <span id="attempt">0</span>/5
+        Attempt <span id="attempt"></span>/5
       </div>
       <div id="result"></div>
     </div>
@@ -31,14 +31,16 @@
         return !isNaN(value) && value.trim() !== "";
       }
 
+      // On page load: show only Restart, hide Guess
       window.onload = function () {
         document.getElementById("guess-value").value = "";
-        document.getElementById("attempt").innerText = "0";
+        document.getElementById("attempt").innerText = "";
         document.getElementById("result").innerText = "";
         document.getElementById("guess-btn").style.display = "none";
         document.getElementById("restart-btn").style.display = "inline-block";
       };
 
+      // Restart button
       document.getElementById("restart-btn").onclick = function () {
         targetNumber = Math.floor(Math.random() * 20) + 1;
         attemptCount = 0;
@@ -50,6 +52,7 @@
         document.getElementById("guess-value").focus();
       };
 
+      // Guess button
       document.getElementById("guess-btn").onclick = function () {
         var inputValue = document.getElementById("guess-value").value;
         if (!isNumeric(inputValue)) return;
@@ -66,12 +69,17 @@
           document.getElementById("result").innerText = "You WIN!";
           document.getElementById("guess-btn").style.display = "none";
           document.getElementById("restart-btn").style.display = "inline-block";
+          document.getElementById("guess-value").value = "";
+          return;
         }
 
         if (attemptCount >= maxAttempts && guess !== targetNumber) {
-          document.getElementById("result").innerText = "You LOSE! The number was " + targetNumber;
+          document.getElementById("result").innerText =
+            "You LOSE! The number was " + targetNumber;
           document.getElementById("guess-btn").style.display = "none";
           document.getElementById("restart-btn").style.display = "inline-block";
+          document.getElementById("guess-value").value = "";
+          return;
         }
 
         document.getElementById("guess-value").value = "";
