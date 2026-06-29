@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Guess Game</title>
+    <link rel="stylesheet" href="public/css/guesss-game.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <h2>Guess Game</h2>
+      <div style="margin-bottom: 10px">
+        Guess a number between 1 - 20, you have 5 chances.
+      </div>
+      <div class="input">
+        <input type="text" id="guess-value" name="guess-value" />
+        <button id="guess-btn">Guess!</button>
+        <button id="restart-btn">Restart</button>
+      </div>
+      <hr />
+      <div id="attempt-text" style="margin-bottom: 10px">
+        Attempt <span id="attempt">0</span>/5
+      </div>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      var targetNumber = 0;
+      var attemptCount = 0;
+      var maxAttempts = 5;
+
+      function isNumeric(value) {
+        return !isNaN(value) && value.trim() !== "";
+      }
+
+      window.onload = function () {
+        document.getElementById("guess-value").value = "";
+        document.getElementById("attempt").innerText = "0";
+        document.getElementById("result").innerText = "";
+        document.getElementById("guess-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "inline-block";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        targetNumber = Math.floor(Math.random() * 20) + 1;
+        attemptCount = 0;
+        document.getElementById("guess-value").value = "";
+        document.getElementById("attempt").innerText = "0";
+        document.getElementById("result").innerText = "";
+        document.getElementById("guess-btn").style.display = "inline-block";
+        document.getElementById("restart-btn").style.display = "none";
+        document.getElementById("guess-value").focus();
+      };
+
+      document.getElementById("guess-btn").onclick = function () {
+        var inputValue = document.getElementById("guess-value").value;
+        if (!isNumeric(inputValue)) return;
+
+        var guess = parseInt(inputValue);
+        attemptCount++;
+        document.getElementById("attempt").innerText = attemptCount;
+
+        if (guess > targetNumber) {
+          document.getElementById("result").innerText = guess + " is too high";
+        } else if (guess < targetNumber) {
+          document.getElementById("result").innerText = guess + " is too low";
+        } else {
+          document.getElementById("result").innerText = "You WIN!";
+          document.getElementById("guess-btn").style.display = "none";
+          document.getElementById("restart-btn").style.display = "inline-block";
+        }
+
+        if (attemptCount >= maxAttempts && guess !== targetNumber) {
+          document.getElementById("result").innerText = "You LOSE! The number was " + targetNumber;
+          document.getElementById("guess-btn").style.display = "none";
+          document.getElementById("restart-btn").style.display = "inline-block";
+        }
+
+        document.getElementById("guess-value").value = "";
+        document.getElementById("guess-value").focus();
+      };
+    </script>
+  </body>
+</html>
